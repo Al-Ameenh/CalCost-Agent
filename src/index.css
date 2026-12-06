@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #10b981;
+  --color-brand-dark: #059669;
+  --color-brand-light: #d1fae5;
+  --color-warn: #f59e0b;
+  --color-warn-light: #fef3c7;
+  --color-danger: #ef4444;
+  --color-danger-light: #fee2e2;
+  --color-ink: #0f172a;
+  --radius: 0.75rem;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.sidebar {
+  @apply fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-200 shadow-lg transform -translate-x-full transition-transform duration-300 flex flex-col;
+}
+
+.sidebar.open {
+  @apply translate-x-0;
+}
+
+@media (min-width: 768px) {
+  .sidebar {
+    @apply relative translate-x-0 static h-screen min-h-[100vh];
+  }
+}
+
+.card {
+  @apply bg-white rounded-xl border border-slate-200 shadow-sm;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-lg border border-transparent bg-brand text-white px-4 py-2 text-sm font-medium transition hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn-outline {
+  @apply inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-1;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center rounded-lg px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-1;
+}
+
+.btn-danger {
+  @apply inline-flex items-center rounded-lg border border-transparent bg-danger text-white px-4 py-2 text-sm font-medium transition hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-danger focus:ring-offset-2;
+}
+
+.input {
+  @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand;
+}
+
+.label {
+  @apply block text-sm font-semibold text-slate-700 mb-1;
+}
+
+.progress-track {
+  @apply w-full h-2 bg-slate-200 rounded-full overflow-hidden;
+}
+
+.progress-bar {
+  @apply h-full bg-brand rounded-full transition-all duration-500;
+}
+
+.progress-bar.warn {
+  @apply bg-warn;
+}
+
+.progress-bar.danger {
+  @apply bg-danger;
+}
+
+.table {
+  @apply w-full text-left border-collapse;
+}
+
+.table th {
+  @apply px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider border-b border-slate-200 bg-slate-50;
+}
+
+.table td {
+  @apply px-4 py-4 border-b border-slate-100 text-sm text-slate-700;
+}
+
+.table tr:last-child td {
+  @apply border-b-0;
+}
+
+.badge {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
+
+.badge-ok {
+  @apply bg-brand-light text-brand-dark;
+}
+
+.badge-warn {
+  @apply bg-warn-light text-amber-800;
+}
+
+.badge-danger {
+  @apply bg-danger-light text-danger;
+}
+
+.badge-est {
+  @apply bg-slate-100 text-slate-700;
+}
+
+.empty-state {
+  @apply flex flex-col items-center justify-center py-16 text-slate-500;
+}
+
+.section-title {
+  @apply text-base font-semibold text-slate-900 mb-4 flex items-center gap-2;
+}
+
+.helper {
+  @apply text-sm text-slate-500 mt-1;
+}
+
+.input-error {
+  @apply text-xs text-danger mt-1;
+}
+
+.sr-only-ish {
+  @apply text-xs font-medium text-slate-400 uppercase tracking-wider mb-2 block;
+}
+
+.dialog-overlay {
+  @apply fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center;
+}
+
+.dialog {
+  @apply bg-white rounded-xl shadow-xl w-full max-w-md p-6 max-h-[90vh] overflow-y-auto;
+}
